@@ -1,9 +1,9 @@
-FROM maven:latest as builder
+FROM maven:3-eclipse-temurin-25 AS builder
 WORKDIR /srv/build
 COPY . .
 RUN mvn package
 
-FROM amazoncorretto:20-alpine
+FROM amazoncorretto:25-alpine
 COPY --from=builder /srv/build/target/ResourcePackValidator.jar /usr/lib/resourcepackvalidator/ResourcePackValidator.jar
 COPY ./docker/resourcepackvalidator /usr/bin/resourcepackvalidator
 ENTRYPOINT ["resourcepackvalidator"]
